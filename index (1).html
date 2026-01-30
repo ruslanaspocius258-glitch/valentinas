@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Būsi mano Valentinė? 💖</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #ff9a9e, #fad0c4); color: #fff; text-align: center; overflow-x: hidden; }
+    h1, h2 { text-shadow: 2px 2px 6px rgba(0,0,0,0.2); }
+    .section { padding: 60px 20px; }
+    .gif { width: 260px; max-width: 90%; border-radius: 20px; margin: 20px 0; box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
+    .buttons { margin-top: 30px; position: relative; height: 120px; }
+    button { padding: 15px 25px; font-size: 18px; border: none; border-radius: 30px; cursor: pointer; margin: 10px; transition: all 0.3s ease; }
+    #yesBtn { background-color: #ff4d6d; color: white; }
+    #noBtn  { background-color: white; color: #ff4d6d; position: absolute; }
+    .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 30px; }
+    .card { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px; width: 260px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); transition: transform 0.2s ease; cursor: pointer; }
+    .card:hover { transform: scale(1.05); }
+    .card img { width: 100%; border-radius: 15px; margin-bottom: 10px; }
+    #result { margin-top: 40px; font-size: 22px; min-height: 40px; }
+    footer { padding: 40px 20px; font-size: 14px; opacity: 0.8; }
+    .heart { position: fixed; top: -10px; font-size: 20px; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh); opacity: 0; } }
+    #kiss { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); font-size: 120px; opacity: 0; transition: all 0.5s ease; pointer-events: none; }
+    #kiss.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div id="kiss">😘</div>
+
+<div class="section">
+  <h1>Tavo Vardas Čia 💖</h1>
+  <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" />
+  <h2>Ar būsi mano Valentinė? 💘</h2>
+  <div class="buttons">
+    <button id="yesBtn">TAIP 💖</button>
+    <button id="noBtn">Ne 😢</button>
+  </div>
+  <div id="result"></div>
+</div>
+
+<div class="section">
+  <h2>Ką mes veiksim? ✨ (paspausk)</h2>
+  <div class="cards">
+    <div class="card" onclick="chooseMovie()">
+      <img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif"/>
+      <h3>Romantiškas filmas 🎬</h3>
+      <p>Susisukam į pledą ir žiūrim kažką labai mielo.</p>
+    </div>
+    <div class="card" onclick="showWalk()">
+      <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"/>
+      <h3>Vakarinis pasivaikščiojimas 🌙</h3>
+      <p>Lėtai einam, laikomės už rankų ir kalbam apie viską.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Ką mes valgysim? 😋 (paspausk)</h2>
+  <div class="cards">
+    <div class="card" onclick="showFood('Pica širdelės formos 🍕❤️')">
+      <img src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif"/>
+      <h3>Pica širdelės formos 🍕❤️</h3>
+      <p>Nes romantika + sūris = tobula kombinacija.</p>
+    </div>
+    <div class="card" onclick="showFood('Braškės su šokoladu 🍓')">
+      <img src="https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif"/>
+      <h3>Braškės su šokoladu 🍓</h3>
+      <p>Saldžiai, lipniai ir labai skaniai.</p>
+    </div>
+  </div>
+</div>
+
+<footer>Sukurta su meile 💝</footer>
+
+<script>
+const resultBox = document.getElementById("result");
+document.getElementById("yesBtn").onclick = () => {
+  const kiss = document.getElementById("kiss");
+  kiss.classList.add("show");
+  resultBox.innerHTML = "Ji sutiko būti tavo Valentinė!! 💖";
+  setTimeout(() => kiss.classList.remove("show"), 2000);
+};
+const noBtn = document.getElementById("noBtn");
+noBtn.onmouseover = () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 80 - 40;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+};
+function chooseMovie(){
+  const movie = prompt("Kokį filmą žiūrėsim? 🎬");
+  if(movie) resultBox.innerHTML = `Filmų vakaras su <b>${movie}</b> 🍿💖`;
+}
+function showWalk(){ resultBox.innerHTML = "Romantiškas pasivaikščiojimas po žvaigždėm ✨🌙"; }
+function showFood(food){ resultBox.innerHTML = `Mmm… valgysim <b>${food}</b> 😋`; }
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerText="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
